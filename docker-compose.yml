@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   openwebrx:
     image: jketterl/openwebrx:stable
@@ -9,10 +7,12 @@ services:
     ports:
       - "8073:8073"
 
-    devices:
-      - /dev/bus/usb:/dev/bus/usb
+    # Allow USB devices that appear after the container starts.
+    device_cgroup_rules:
+      - "c 189:* rwm"
 
     volumes:
+      - /dev/bus/usb:/dev/bus/usb
       - ./data:/var/lib/openwebrx   # 🔥 aquí está la clave
 
     environment:

@@ -80,3 +80,11 @@ sudo apt install direwolf rtl-sdr
 ## escaner packets
 
 rtl_fm -M fm -f 144.800M -s 22050 - | direwolf -t 0 -c /dev/null -r 22050 -D 1 -
+
+# Reconexión USB
+
+Docker monta `/dev/bus/usb` como volumen y permite los dispositivos de carácter
+USB (major 189) mediante `device_cgroup_rules`. Así ve el nuevo nodo USB al
+reconectar el Nooelec, sin conservar solo los dispositivos presentes al crear
+el contenedor. Tras una desconexión durante la recepción, si OpenWebRX marca el
+SDR como fallido, reiniciar el servicio: `docker compose restart openwebrx`.
