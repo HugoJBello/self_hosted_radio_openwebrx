@@ -57,28 +57,28 @@
                     "name": "am rad",
                     "center_freq": 95000000,
                     "samp_rate": 2000000,
-                    "start_freq": 90000000,
+                    "start_freq": 95000000,
                     "start_mod": "wfm"
                 },
                 "e87e4d3d-69b2-4595-94d4-3b3344625b7d": {
                     "name": "air 1",
                     "center_freq": 135000000,
                     "samp_rate": 2000000,
-                    "start_freq": 130000000,
+                    "start_freq": 135000000,
                     "start_mod": "am"
                 },
                 "a3c79f04-c38c-468e-b63b-df0d895ccbb9": {
                     "name": "70cm 2",
                     "center_freq": 446000000,
                     "samp_rate": 2000000,
-                    "start_freq": 440,
+                    "start_freq": 446000000,
                     "start_mod": "nfm"
                 },
                 "7fc5dd35-55fb-4699-8a42-a5d3eba054c2": {
                     "name": "air 2",
                     "center_freq": 133000000,
                     "samp_rate": 2000000,
-                    "start_freq": 130,
+                    "start_freq": 133000000,
                     "start_mod": "am"
                 },
                 "00b3475c-d012-4ff5-ae92-22a2a5ae7caf": {
@@ -86,97 +86,8 @@
                     "rf_gain": "auto",
                     "center_freq": 332000000,
                     "samp_rate": 2000000,
-                    "start_freq": 330000000,
+                    "start_freq": 332000000,
                     "start_mod": "nfm"
-                }
-            }
-        },
-        "airspy": {
-            "name": "Airspy HF+",
-            "type": "airspyhf",
-            "rf_gain": "auto",
-            "profiles": {
-                "20m": {
-                    "name": "20m",
-                    "center_freq": 14150000,
-                    "samp_rate": 384000,
-                    "start_freq": 14070000,
-                    "start_mod": "usb"
-                },
-                "30m": {
-                    "name": "30m",
-                    "center_freq": 10125000,
-                    "samp_rate": 192000,
-                    "start_freq": 10142000,
-                    "start_mod": "usb"
-                },
-                "40m": {
-                    "name": "40m",
-                    "center_freq": 7100000,
-                    "samp_rate": 256000,
-                    "start_freq": 7070000,
-                    "start_mod": "lsb"
-                },
-                "80m": {
-                    "name": "80m",
-                    "center_freq": 3650000,
-                    "samp_rate": 384000,
-                    "start_freq": 3570000,
-                    "start_mod": "lsb"
-                },
-                "49m": {
-                    "name": "49m Broadcast",
-                    "center_freq": 6050000,
-                    "samp_rate": 384000,
-                    "start_freq": 6070000,
-                    "start_mod": "am"
-                }
-            }
-        },
-        "sdrplay": {
-            "name": "SDRPlay RSP2",
-            "type": "sdrplay",
-            "antenna": "Antenna A",
-            "profiles": {
-                "20m": {
-                    "name": "20m",
-                    "center_freq": 14150000,
-                    "rf_gain": 0,
-                    "samp_rate": 500000,
-                    "start_freq": 14070000,
-                    "start_mod": "usb"
-                },
-                "30m": {
-                    "name": "30m",
-                    "center_freq": 10125000,
-                    "rf_gain": 0,
-                    "samp_rate": 250000,
-                    "start_freq": 10142000,
-                    "start_mod": "usb"
-                },
-                "40m": {
-                    "name": "40m",
-                    "center_freq": 7100000,
-                    "rf_gain": 0,
-                    "samp_rate": 500000,
-                    "start_freq": 7070000,
-                    "start_mod": "lsb"
-                },
-                "80m": {
-                    "name": "80m",
-                    "center_freq": 3650000,
-                    "rf_gain": 0,
-                    "samp_rate": 500000,
-                    "start_freq": 3570000,
-                    "start_mod": "lsb"
-                },
-                "49m": {
-                    "name": "49m Broadcast",
-                    "center_freq": 6000000,
-                    "rf_gain": 0,
-                    "samp_rate": 500000,
-                    "start_freq": 6070000,
-                    "start_mod": "am"
                 }
             }
         }
