@@ -88,3 +88,8 @@ USB (major 189) mediante `device_cgroup_rules`. Así ve el nuevo nodo USB al
 reconectar el Nooelec, sin conservar solo los dispositivos presentes al crear
 el contenedor. Tras una desconexión durante la recepción, si OpenWebRX marca el
 SDR como fallido, reiniciar el servicio: `docker compose restart openwebrx`.
+
+Los perfiles HF usan una escala de waterfall de −65 a −20 dB para oscurecer
+el fondo de ruido observado alrededor de −60 dB. Este ajuste solo afecta a los
+colores. Si cambia el ruido de la antena, ajustar los límites de colores en la
+interfaz; la ganancia RF se ajusta por separado.

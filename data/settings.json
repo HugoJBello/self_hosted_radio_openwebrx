@@ -103,7 +103,11 @@
                     "start_freq": 3700000,
                     "start_mod": "lsb",
                     "rf_gain": 29,
-                    "lfo_offset": 125000000
+                    "lfo_offset": 125000000,
+                    "waterfall_levels": {
+                        "min": -65.0,
+                        "max": -20.0
+                    }
                 },
                 "hf_40m": {
                     "name": "40m HF \u2014 requiere Ham It Up ON",
@@ -112,7 +116,11 @@
                     "start_freq": 7100000,
                     "start_mod": "lsb",
                     "rf_gain": 29,
-                    "lfo_offset": 125000000
+                    "lfo_offset": 125000000,
+                    "waterfall_levels": {
+                        "min": -65.0,
+                        "max": -20.0
+                    }
                 },
                 "hf_20m": {
                     "name": "20m HF \u2014 requiere Ham It Up ON",
@@ -121,7 +129,11 @@
                     "start_freq": 14200000,
                     "start_mod": "usb",
                     "rf_gain": 29,
-                    "lfo_offset": 125000000
+                    "lfo_offset": 125000000,
+                    "waterfall_levels": {
+                        "min": -65.0,
+                        "max": -20.0
+                    }
                 },
                 "hf_49m": {
                     "name": "Onda corta 49m HF \u2014 requiere Ham It Up ON",
@@ -130,7 +142,11 @@
                     "start_freq": 6070000,
                     "start_mod": "am",
                     "rf_gain": 29,
-                    "lfo_offset": 125000000
+                    "lfo_offset": 125000000,
+                    "waterfall_levels": {
+                        "min": -65.0,
+                        "max": -20.0
+                    }
                 },
                 "hf_31m": {
                     "name": "Onda corta 31m HF \u2014 requiere Ham It Up ON",
@@ -139,7 +155,11 @@
                     "start_freq": 9650000,
                     "start_mod": "am",
                     "rf_gain": 29,
-                    "lfo_offset": 125000000
+                    "lfo_offset": 125000000,
+                    "waterfall_levels": {
+                        "min": -65.0,
+                        "max": -20.0
+                    }
                 }
             }
         }
