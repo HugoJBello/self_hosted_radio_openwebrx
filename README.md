@@ -72,7 +72,7 @@ manual (`unless-stopped`).
 - `var/users.json`: usuarios conservados de la instalación Plus; mismo acceso de
   administración que antes de la consolidación.
 - `etc/`: configuración persistente de la imagen.
-- `plugins/`: inicializadores locales sin plugins externos.
+- `plugins/`: control local «Restaurar filtro LSB/USB», sin plugins externos.
 
 `var/`, `etc/` y `.env` se excluyen de Git. Las credenciales y los hashes no se
 incluyen en nuevos commits. El historial Git antiguo se conserva y no se reescribe.
@@ -125,3 +125,12 @@ Fuentes del despliegue:
 - https://fms.komkon.org/OWRX/
 - https://github.com/0xAF/openwebrxplus-docker-builder/blob/main/docker.md
 - https://github.com/luarvique/openwebrx
+
+## Restaurar el filtro LSB/USB
+
+Si se arrastran accidentalmente los bordes amarillos del filtro, pulsar
+**Restaurar filtro LSB/USB** en Controls. Recupera los límites nativos (LSB:
+−2750 a −150 Hz; USB: 150 a 2750 Hz), conserva la frecuencia y borra solo los
+filtros SSB guardados en ese navegador. No modifica ganancia, volumen ni NR.
+Al cargar esta actualización se aplica una sola restauración por navegador;
+los ajustes posteriores se conservan hasta pulsar el botón.

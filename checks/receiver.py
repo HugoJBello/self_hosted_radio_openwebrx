@@ -9,7 +9,7 @@ import urllib.request
 import websocket
 
 base = (sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8073/').rstrip('/') + '/'
-for path in ('', 'compiled/receiver.js?v=20261222-plus', 'static/css/custom.css?v=20261222-plus', 'static/plugins/receiver/init.js?v=20261222-plus'):
+for path in ('', 'compiled/receiver.js?v=20261222-plus', 'static/css/custom.css?v=20261222-plus', 'static/plugins/receiver/init.js?v=20261222-filter1'):
     with urllib.request.urlopen(urllib.request.Request(base + path, headers={'User-Agent': 'Mozilla/5.0'}), timeout=15) as response:
         assert response.status == 200, (path, response.status)
 ws = websocket.create_connection(base.replace('https://', 'wss://').replace('http://', 'ws://', 1) + 'ws/', timeout=10)
