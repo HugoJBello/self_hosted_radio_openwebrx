@@ -1,6 +1,6 @@
 {
     "version": 7,
-    "receiver_name": "[Callsign]",
+    "receiver_name": "Yamcha · OpenWebRX+",
     "receiver_location": "Budapest, Hungary",
     "receiver_asl": 200,
     "receiver_admin": "example@example.com",
@@ -8,7 +8,7 @@
         "lat": 41.0,
         "lon": -2.0
     },
-    "photo_title": "Panorama of Budapest from Sch\u00f6nherz Zolt\u00e1n Dormitory",
+    "photo_title": "Panorama of Budapest from Schönherz Zoltán Dormitory",
     "photo_desc": "",
     "max_clients": 20,
     "receiver_keys": [
@@ -16,7 +16,7 @@
     ],
     "waterfall_scheme": "GoogleTurboWaterfall",
     "fft_fps": 9,
-    "fft_size": 4096,
+    "fft_size": 8192,
     "fft_voverlap_factor": 0.3,
     "waterfall_levels": {
         "min": -88.0,
@@ -27,7 +27,7 @@
         "max": 10.0
     },
     "waterfall_auto_min_range": 50,
-    "audio_compression": "adpcm",
+    "audio_compression": "none",
     "fft_compression": "adpcm",
     "tuning_precision": 2,
     "google_maps_api_key": "",
@@ -38,17 +38,19 @@
             "type": "rtl_sdr",
             "profiles": {
                 "hf_40m": {
-                    "name": "40m HF \u2014 requiere Ham It Up ON",
+                    "name": "40m HF — requiere Ham It Up ON",
                     "center_freq": 7100000,
-                    "samp_rate": 2000000,
-                    "start_freq": 7100000,
+                    "samp_rate": 1024000,
+                    "start_freq": 7120000,
                     "start_mod": "lsb",
                     "rf_gain": 21.5,
                     "lfo_offset": 125000000,
                     "waterfall_levels": {
                         "min": -65.0,
                         "max": -20.0
-                    }
+                    },
+                    "initial_nr_level": -5,
+                    "tuning_step": 100
                 },
                 "70cm": {
                     "name": "70cm Repeaters",
@@ -57,7 +59,9 @@
                     "samp_rate": 2400000,
                     "start_freq": 438275000,
                     "start_mod": "nfm",
-                    "lfo_offset": 0
+                    "lfo_offset": 0,
+                    "initial_nr_level": null,
+                    "tuning_step": 1000
                 },
                 "2m": {
                     "name": "2m",
@@ -66,7 +70,9 @@
                     "samp_rate": 2048000,
                     "start_freq": 145725000,
                     "start_mod": "nfm",
-                    "lfo_offset": 0
+                    "lfo_offset": 0,
+                    "initial_nr_level": null,
+                    "tuning_step": 1000
                 },
                 "9bd32823-cef3-482d-a414-d2456c8a5b2d": {
                     "name": "am rad",
@@ -74,7 +80,9 @@
                     "samp_rate": 2000000,
                     "start_freq": 95000000,
                     "start_mod": "wfm",
-                    "lfo_offset": 0
+                    "lfo_offset": 0,
+                    "initial_nr_level": null,
+                    "tuning_step": 1000
                 },
                 "e87e4d3d-69b2-4595-94d4-3b3344625b7d": {
                     "name": "air 1",
@@ -82,7 +90,9 @@
                     "samp_rate": 2000000,
                     "start_freq": 135000000,
                     "start_mod": "am",
-                    "lfo_offset": 0
+                    "lfo_offset": 0,
+                    "initial_nr_level": null,
+                    "tuning_step": 1000
                 },
                 "a3c79f04-c38c-468e-b63b-df0d895ccbb9": {
                     "name": "70cm 2",
@@ -90,7 +100,9 @@
                     "samp_rate": 2000000,
                     "start_freq": 446000000,
                     "start_mod": "nfm",
-                    "lfo_offset": 0
+                    "lfo_offset": 0,
+                    "initial_nr_level": null,
+                    "tuning_step": 1000
                 },
                 "7fc5dd35-55fb-4699-8a42-a5d3eba054c2": {
                     "name": "air 2",
@@ -98,7 +110,9 @@
                     "samp_rate": 2000000,
                     "start_freq": 133000000,
                     "start_mod": "am",
-                    "lfo_offset": 0
+                    "lfo_offset": 0,
+                    "initial_nr_level": null,
+                    "tuning_step": 1000
                 },
                 "00b3475c-d012-4ff5-ae92-22a2a5ae7caf": {
                     "name": "Pol",
@@ -107,10 +121,12 @@
                     "samp_rate": 2000000,
                     "start_freq": 332000000,
                     "start_mod": "nfm",
-                    "lfo_offset": 0
+                    "lfo_offset": 0,
+                    "initial_nr_level": null,
+                    "tuning_step": 1000
                 },
                 "hf_80m": {
-                    "name": "80m HF \u2014 requiere Ham It Up ON",
+                    "name": "80m HF — requiere Ham It Up ON",
                     "center_freq": 3700000,
                     "samp_rate": 2000000,
                     "start_freq": 3700000,
@@ -120,10 +136,12 @@
                     "waterfall_levels": {
                         "min": -65.0,
                         "max": -20.0
-                    }
+                    },
+                    "initial_nr_level": -5,
+                    "tuning_step": 100
                 },
                 "hf_20m": {
-                    "name": "20m HF \u2014 requiere Ham It Up ON",
+                    "name": "20m HF — requiere Ham It Up ON",
                     "center_freq": 14200000,
                     "samp_rate": 2000000,
                     "start_freq": 14200000,
@@ -133,10 +151,12 @@
                     "waterfall_levels": {
                         "min": -65.0,
                         "max": -20.0
-                    }
+                    },
+                    "initial_nr_level": -5,
+                    "tuning_step": 100
                 },
                 "hf_49m": {
-                    "name": "Onda corta 49m HF \u2014 requiere Ham It Up ON",
+                    "name": "Onda corta 49m HF — requiere Ham It Up ON",
                     "center_freq": 6100000,
                     "samp_rate": 2000000,
                     "start_freq": 6070000,
@@ -146,10 +166,12 @@
                     "waterfall_levels": {
                         "min": -65.0,
                         "max": -20.0
-                    }
+                    },
+                    "initial_nr_level": -5,
+                    "tuning_step": 1000
                 },
                 "hf_31m": {
-                    "name": "Onda corta 31m HF \u2014 requiere Ham It Up ON",
+                    "name": "Onda corta 31m HF — requiere Ham It Up ON",
                     "center_freq": 9600000,
                     "samp_rate": 2000000,
                     "start_freq": 9650000,
@@ -159,9 +181,13 @@
                     "waterfall_levels": {
                         "min": -65.0,
                         "max": -20.0
-                    }
+                    },
+                    "initial_nr_level": -5,
+                    "tuning_step": 1000
                 }
-            }
+            },
+            "device": "41571653"
         }
-    }
+    },
+    "ssb_agc_profile": "Slow"
 }

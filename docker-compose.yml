@@ -1,19 +1,26 @@
 services:
   openwebrx:
-    image: jketterl/openwebrx:stable
+    image: slechev/openwebrxplus@sha256:82318451e039bf2b2dc7e4f0d114454155b70f8e585dd36f4dec44ee9cd73bea
     container_name: openwebrx
     restart: unless-stopped
-
     ports:
-      - "8073:8073"
-
-    # Allow USB devices that appear after the container starts.
+      - "127.0.0.1:8073:8073"
+    environment:
+      TZ: Europe/Madrid
+      HEALTHCHECK_SDR_DEVICES: "1"
+      HEALTHCHECK_USB_0BDA_2838: "1"
     device_cgroup_rules:
       - "c 189:* rwm"
-
     volumes:
       - /dev/bus/usb:/dev/bus/usb
-      - ./data:/var/lib/openwebrx   # 🔥 aquí está la clave
-
-    environment:
-      - TZ=Europe/Madrid
+      - ./etc:/etc/openwebrx
+      - ./var:/var/lib/openwebrx
+      - ./plugins:/usr/lib/python3/dist-packages/htdocs/plugins
+    tmpfs:
+      - /tmp:mode=1777,size=256m
+    healthcheck:
+      test: ["CMD-SHELL", "/healthcheck.sh || exit 1"]
+      interval: 30s
+      timeout: 15s
+      retries: 3
+      start_period: 60s

@@ -1,10 +1,10 @@
-# OpenWebRX runtime data
-
-# Python
+/var/
+/etc/
+.env
+*.log
+.radio-switch.lock
 __pycache__/
-*.pyc
 
-# Editor / OS
-.vscode/
-.idea/
-.DS_Store
+.venv/
+
+/RESUME_TASK.md
