@@ -46,8 +46,9 @@ Acceso: https://api-yamcha.hjbello.org/radio/
 
 # Recepción directa y HF con Ham It Up
 
-El mismo Nooelec usa dos tipos de perfiles. Al arrancar se conserva el perfil
-actual de 70cm, sin conversión; funciona sin disponer del Ham It Up.
+El mismo Nooelec usa dos tipos de perfiles. Al arrancar se selecciona
+40m HF (7,1 MHz, LSB), preparado para el Ham It Up alimentado y en upconvert.
+Para usar el SDR sin conversor, seleccionar un perfil original de VHF/UHF.
 
 | Uso | Conexión / interruptor | Perfil |
 | --- | --- | --- |
@@ -93,3 +94,8 @@ Los perfiles HF usan una escala de waterfall de −65 a −20 dB para oscurecer
 el fondo de ruido observado alrededor de −60 dB. Este ajuste solo afecta a los
 colores. Si cambia el ruido de la antena, ajustar los límites de colores en la
 interfaz; la ganancia RF se ajusta por separado.
+
+El perfil prioritario de 40m usa ganancia RF de 21,5 dB. En la comparación local
+frente a 29 dB, el fondo medido descendió unos 8 dB y el contraste espectral se
+mantuvo parecido. Es un punto de partida, no una calibración ni una garantía de
+mejor inteligibilidad; reajustar escuchando una señal estable si cambia la antena.
