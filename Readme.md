@@ -44,6 +44,34 @@ Acceso: https://api-yamcha.hjbello.org/radio/
 
 
 
+# Recepción directa y HF con Ham It Up
+
+El mismo Nooelec usa dos tipos de perfiles. Al arrancar se conserva el perfil
+actual de 70cm, sin conversión; funciona sin disponer del Ham It Up.
+
+| Uso | Conexión / interruptor | Perfil |
+| --- | --- | --- |
+| VHF/UHF ahora | Antena directamente al Nooelec | Perfiles originales (70cm, 2m, etc.) |
+| VHF/UHF con conversor conectado | Ham It Up en passthrough | Perfiles originales |
+| HF | Antena HF → RF IN Ham It Up → IF OUT → Nooelec; conversor alimentado y en upconvert | Perfiles «HF — requiere Ham It Up ON» |
+
+Se incluyen perfiles HF de 80m y 40m (LSB), 20m (USB) y radiodifusión de
+49m y 31m (AM). Hasta conectar el conversor, estos perfiles no reciben la banda
+HF indicada. La aplicación no detecta el interruptor físico: cambiarlo manualmente
+al pasar entre HF y recepción directa. Todos los usuarios comparten un único SDR;
+seleccionar una banda cambia la recepción para los demás clientes.
+
+En OpenWebRX `lfo_offset` se **suma** a la frecuencia real para sintonizar el SDR:
+`frecuencia SDR = center_freq + lfo_offset`. Por eso los perfiles HF usan
+`+125000000` Hz (por ejemplo, 7,1 MHz se sintonizan en el hardware a 132,1 MHz),
+y los perfiles originales usan explícitamente `0`. El dial muestra la frecuencia
+HF real. No activar direct sampling para este conversor.
+
+Para comprobarlo al recibir el aparato: conectar y alimentar el Ham It Up,
+ponerlo en upconvert, seleccionar un perfil de onda corta y buscar una emisora.
+Ajustar ganancia y antena según recepción. Después poner passthrough y volver a
+70cm o 2m para comprobar la recepción habitual.
+
 # Direwolf comandos
 
 sudo apt update

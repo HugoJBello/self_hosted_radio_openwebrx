@@ -43,7 +43,8 @@
                     "rf_gain": 29,
                     "samp_rate": 2400000,
                     "start_freq": 438275000,
-                    "start_mod": "nfm"
+                    "start_mod": "nfm",
+                    "lfo_offset": 0
                 },
                 "2m": {
                     "name": "2m",
@@ -51,35 +52,40 @@
                     "rf_gain": 29,
                     "samp_rate": 2048000,
                     "start_freq": 145725000,
-                    "start_mod": "nfm"
+                    "start_mod": "nfm",
+                    "lfo_offset": 0
                 },
                 "9bd32823-cef3-482d-a414-d2456c8a5b2d": {
                     "name": "am rad",
                     "center_freq": 95000000,
                     "samp_rate": 2000000,
                     "start_freq": 95000000,
-                    "start_mod": "wfm"
+                    "start_mod": "wfm",
+                    "lfo_offset": 0
                 },
                 "e87e4d3d-69b2-4595-94d4-3b3344625b7d": {
                     "name": "air 1",
                     "center_freq": 135000000,
                     "samp_rate": 2000000,
                     "start_freq": 135000000,
-                    "start_mod": "am"
+                    "start_mod": "am",
+                    "lfo_offset": 0
                 },
                 "a3c79f04-c38c-468e-b63b-df0d895ccbb9": {
                     "name": "70cm 2",
                     "center_freq": 446000000,
                     "samp_rate": 2000000,
                     "start_freq": 446000000,
-                    "start_mod": "nfm"
+                    "start_mod": "nfm",
+                    "lfo_offset": 0
                 },
                 "7fc5dd35-55fb-4699-8a42-a5d3eba054c2": {
                     "name": "air 2",
                     "center_freq": 133000000,
                     "samp_rate": 2000000,
                     "start_freq": 133000000,
-                    "start_mod": "am"
+                    "start_mod": "am",
+                    "lfo_offset": 0
                 },
                 "00b3475c-d012-4ff5-ae92-22a2a5ae7caf": {
                     "name": "Pol",
@@ -87,7 +93,53 @@
                     "center_freq": 332000000,
                     "samp_rate": 2000000,
                     "start_freq": 332000000,
-                    "start_mod": "nfm"
+                    "start_mod": "nfm",
+                    "lfo_offset": 0
+                },
+                "hf_80m": {
+                    "name": "80m HF \u2014 requiere Ham It Up ON",
+                    "center_freq": 3700000,
+                    "samp_rate": 2000000,
+                    "start_freq": 3700000,
+                    "start_mod": "lsb",
+                    "rf_gain": 29,
+                    "lfo_offset": 125000000
+                },
+                "hf_40m": {
+                    "name": "40m HF \u2014 requiere Ham It Up ON",
+                    "center_freq": 7100000,
+                    "samp_rate": 2000000,
+                    "start_freq": 7100000,
+                    "start_mod": "lsb",
+                    "rf_gain": 29,
+                    "lfo_offset": 125000000
+                },
+                "hf_20m": {
+                    "name": "20m HF \u2014 requiere Ham It Up ON",
+                    "center_freq": 14200000,
+                    "samp_rate": 2000000,
+                    "start_freq": 14200000,
+                    "start_mod": "usb",
+                    "rf_gain": 29,
+                    "lfo_offset": 125000000
+                },
+                "hf_49m": {
+                    "name": "Onda corta 49m HF \u2014 requiere Ham It Up ON",
+                    "center_freq": 6100000,
+                    "samp_rate": 2000000,
+                    "start_freq": 6070000,
+                    "start_mod": "am",
+                    "rf_gain": 29,
+                    "lfo_offset": 125000000
+                },
+                "hf_31m": {
+                    "name": "Onda corta 31m HF \u2014 requiere Ham It Up ON",
+                    "center_freq": 9600000,
+                    "samp_rate": 2000000,
+                    "start_freq": 9650000,
+                    "start_mod": "am",
+                    "rf_gain": 29,
+                    "lfo_offset": 125000000
                 }
             }
         }
