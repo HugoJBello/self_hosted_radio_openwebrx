@@ -1,0 +1,220 @@
+{
+  "date": "2026-12-23",
+  "receiver": "Nooelec SMArt XTR v5 + Ham It Up",
+  "method": "Eight averaged FFT frames per band and gain, restricted to the band limits. Floor is the 20th percentile; contrast is p95 minus p20, not a measured station SNR. Sweep at 21.5 dB followed by 29 dB.",
+  "limitations": [
+    "No signal generator or absolute RF/S-meter calibration. No ADC clipping measurement.",
+    "Sequential observations with live antenna: propagation, interference and other listeners can change the measurements.",
+    "The 29 dB sweep completed the ten amateur bands; a concurrent retune interrupted the broadcast profiles. Broadcast gain remains a conservative starting point."
+  ],
+  "baseline_21_5_db": {
+    "hf_40m": {
+      "gain_db": 21.5,
+      "floor_p20_db": -64.25,
+      "median_db": -61.55,
+      "p95_db": -55.88,
+      "peak_db": -54.39,
+      "contrast_db": 8.37,
+      "input_floor_proxy_db": -85.75,
+      "frames": 8
+    },
+    "hf_160m": {
+      "gain_db": 21.5,
+      "floor_p20_db": -60.82,
+      "median_db": -58.5,
+      "p95_db": -49.45,
+      "peak_db": -48.06,
+      "contrast_db": 11.37,
+      "input_floor_proxy_db": -82.32,
+      "frames": 8
+    },
+    "hf_80m": {
+      "gain_db": 21.5,
+      "floor_p20_db": -64.66,
+      "median_db": -63.28,
+      "p95_db": -58.2,
+      "peak_db": -54.01,
+      "contrast_db": 6.46,
+      "input_floor_proxy_db": -86.16,
+      "frames": 8
+    },
+    "hf_60m": {
+      "gain_db": 21.5,
+      "floor_p20_db": -59.42,
+      "median_db": -59.04,
+      "p95_db": -57.96,
+      "peak_db": -55.02,
+      "contrast_db": 1.46,
+      "input_floor_proxy_db": -80.92,
+      "frames": 8
+    },
+    "hf_30m": {
+      "gain_db": 21.5,
+      "floor_p20_db": -61.36,
+      "median_db": -60.25,
+      "p95_db": -58.46,
+      "peak_db": -54.29,
+      "contrast_db": 2.9,
+      "input_floor_proxy_db": -82.86,
+      "frames": 8
+    },
+    "hf_20m": {
+      "gain_db": 21.5,
+      "floor_p20_db": -68.07,
+      "median_db": -65.95,
+      "p95_db": -63.26,
+      "peak_db": -53.46,
+      "contrast_db": 4.81,
+      "input_floor_proxy_db": -89.57,
+      "frames": 8
+    },
+    "hf_17m": {
+      "gain_db": 21.5,
+      "floor_p20_db": -66.89,
+      "median_db": -65.87,
+      "p95_db": -63.59,
+      "peak_db": -55.62,
+      "contrast_db": 3.3,
+      "input_floor_proxy_db": -88.39,
+      "frames": 8
+    },
+    "hf_15m": {
+      "gain_db": 21.5,
+      "floor_p20_db": -70.43,
+      "median_db": -68.76,
+      "p95_db": -66.55,
+      "peak_db": -55.23,
+      "contrast_db": 3.88,
+      "input_floor_proxy_db": -91.93,
+      "frames": 8
+    },
+    "hf_12m": {
+      "gain_db": 21.5,
+      "floor_p20_db": -70.94,
+      "median_db": -70.14,
+      "p95_db": -65.55,
+      "peak_db": -54.46,
+      "contrast_db": 5.39,
+      "input_floor_proxy_db": -92.44,
+      "frames": 8
+    },
+    "hf_10m": {
+      "gain_db": 21.5,
+      "floor_p20_db": -71.01,
+      "median_db": -69.91,
+      "p95_db": -68.34,
+      "peak_db": -53.94,
+      "contrast_db": 2.67,
+      "input_floor_proxy_db": -92.51,
+      "frames": 8
+    },
+    "hf_49m": {
+      "gain_db": 21.5,
+      "floor_p20_db": -65.26,
+      "median_db": -60.76,
+      "p95_db": -52.19,
+      "peak_db": -51.16,
+      "contrast_db": 13.07,
+      "input_floor_proxy_db": -86.76,
+      "frames": 8
+    },
+    "hf_31m": {
+      "gain_db": 21.5,
+      "floor_p20_db": -67.24,
+      "median_db": -65.06,
+      "p95_db": -55.7,
+      "peak_db": -53.76,
+      "contrast_db": 11.54,
+      "input_floor_proxy_db": -88.74,
+      "frames": 8
+    }
+  },
+  "comparison_29_db": {
+    "hf_40m": {
+      "gain_db": 29,
+      "floor_p20_db": -56.03,
+      "contrast_db": 8.57,
+      "input_floor_proxy_db": -85.03,
+      "frames": 8
+    },
+    "hf_160m": {
+      "gain_db": 29,
+      "floor_p20_db": -53.08,
+      "contrast_db": 11.42,
+      "input_floor_proxy_db": -82.08,
+      "frames": 8
+    },
+    "hf_80m": {
+      "gain_db": 29,
+      "floor_p20_db": -56.64,
+      "contrast_db": 5.58,
+      "input_floor_proxy_db": -85.64,
+      "frames": 8
+    },
+    "hf_60m": {
+      "gain_db": 29,
+      "floor_p20_db": -52.03,
+      "contrast_db": 0.89,
+      "input_floor_proxy_db": -81.03,
+      "frames": 8
+    },
+    "hf_30m": {
+      "gain_db": 29,
+      "floor_p20_db": -52.63,
+      "contrast_db": 3.98,
+      "input_floor_proxy_db": -81.63,
+      "frames": 8
+    },
+    "hf_20m": {
+      "gain_db": 29,
+      "floor_p20_db": -60.01,
+      "contrast_db": 5.38,
+      "input_floor_proxy_db": -89.01,
+      "frames": 8
+    },
+    "hf_17m": {
+      "gain_db": 29,
+      "floor_p20_db": -58.74,
+      "contrast_db": 1.82,
+      "input_floor_proxy_db": -87.74,
+      "frames": 8
+    },
+    "hf_15m": {
+      "gain_db": 29,
+      "floor_p20_db": -62.49,
+      "contrast_db": 4.14,
+      "input_floor_proxy_db": -91.49,
+      "frames": 8
+    },
+    "hf_12m": {
+      "gain_db": 29,
+      "floor_p20_db": -63.6,
+      "contrast_db": 1.61,
+      "input_floor_proxy_db": -92.6,
+      "frames": 8
+    },
+    "hf_10m": {
+      "gain_db": 29,
+      "floor_p20_db": -63.12,
+      "contrast_db": 2.34,
+      "input_floor_proxy_db": -92.12,
+      "frames": 8
+    }
+  },
+  "selected_gain_db": {
+    "hf_40m": 21.5,
+    "hf_160m": 21.5,
+    "hf_80m": 29,
+    "hf_60m": 21.5,
+    "hf_30m": 21.5,
+    "hf_20m": 21.5,
+    "hf_17m": 21.5,
+    "hf_15m": 21.5,
+    "hf_12m": 21.5,
+    "hf_10m": 21.5,
+    "hf_49m": 21.5,
+    "hf_31m": 21.5
+  },
+  "decision": "No consistent contrast or input-referred floor improvement at 29 dB across amateur bands; retain 21.5 dB as the starting gain, to be fine-tuned by ear on a stable station.",
+  "user_override": "User confirmed the previous 40m and 80m settings sounded good: retain 40m at 21.5 dB and restore 80m to its original 29 dB."
+}

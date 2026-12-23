@@ -38,7 +38,7 @@
             "type": "rtl_sdr",
             "profiles": {
                 "hf_40m": {
-                    "name": "40m HF — requiere Ham It Up ON",
+                    "name": "HF · 40m · LSB · inicio",
                     "center_freq": 7100000,
                     "samp_rate": 1024000,
                     "start_freq": 7120000,
@@ -51,6 +51,171 @@
                     },
                     "initial_nr_level": -5,
                     "tuning_step": 100
+                },
+                "hf_160m": {
+                    "name": "HF · 160m · LSB",
+                    "center_freq": 1900000,
+                    "samp_rate": 1024000,
+                    "start_freq": 1850000,
+                    "start_mod": "lsb",
+                    "rf_gain": 21.5,
+                    "lfo_offset": 125000000,
+                    "waterfall_levels": {
+                        "min": -65.0,
+                        "max": -20.0
+                    },
+                    "initial_nr_level": -5,
+                    "tuning_step": 100
+                },
+                "hf_80m": {
+                    "name": "HF · 80m · LSB",
+                    "center_freq": 3650000,
+                    "samp_rate": 1024000,
+                    "start_freq": 3700000,
+                    "start_mod": "lsb",
+                    "rf_gain": 29,
+                    "lfo_offset": 125000000,
+                    "waterfall_levels": {
+                        "min": -65.0,
+                        "max": -20.0
+                    },
+                    "initial_nr_level": -5,
+                    "tuning_step": 100
+                },
+                "hf_60m": {
+                    "name": "HF · 60m · USB",
+                    "center_freq": 5359000,
+                    "samp_rate": 1024000,
+                    "start_freq": 5360000,
+                    "start_mod": "usb",
+                    "rf_gain": 21.5,
+                    "lfo_offset": 125000000,
+                    "waterfall_levels": {
+                        "min": -65.0,
+                        "max": -20.0
+                    },
+                    "initial_nr_level": -5,
+                    "tuning_step": 100
+                },
+                "hf_30m": {
+                    "name": "HF · 30m · CW/digital",
+                    "center_freq": 10125000,
+                    "samp_rate": 1024000,
+                    "start_freq": 10120000,
+                    "start_mod": "cw",
+                    "rf_gain": 21.5,
+                    "lfo_offset": 125000000,
+                    "waterfall_levels": {
+                        "min": -65.0,
+                        "max": -20.0
+                    },
+                    "initial_nr_level": null,
+                    "tuning_step": 10
+                },
+                "hf_20m": {
+                    "name": "HF · 20m · USB",
+                    "center_freq": 14175000,
+                    "samp_rate": 1024000,
+                    "start_freq": 14200000,
+                    "start_mod": "usb",
+                    "rf_gain": 21.5,
+                    "lfo_offset": 125000000,
+                    "waterfall_levels": {
+                        "min": -65.0,
+                        "max": -20.0
+                    },
+                    "initial_nr_level": -5,
+                    "tuning_step": 100
+                },
+                "hf_17m": {
+                    "name": "HF · 17m · USB",
+                    "center_freq": 18118000,
+                    "samp_rate": 1024000,
+                    "start_freq": 18130000,
+                    "start_mod": "usb",
+                    "rf_gain": 21.5,
+                    "lfo_offset": 125000000,
+                    "waterfall_levels": {
+                        "min": -65.0,
+                        "max": -20.0
+                    },
+                    "initial_nr_level": -5,
+                    "tuning_step": 100
+                },
+                "hf_15m": {
+                    "name": "HF · 15m · USB",
+                    "center_freq": 21225000,
+                    "samp_rate": 1024000,
+                    "start_freq": 21250000,
+                    "start_mod": "usb",
+                    "rf_gain": 21.5,
+                    "lfo_offset": 125000000,
+                    "waterfall_levels": {
+                        "min": -65.0,
+                        "max": -20.0
+                    },
+                    "initial_nr_level": -5,
+                    "tuning_step": 100
+                },
+                "hf_12m": {
+                    "name": "HF · 12m · USB",
+                    "center_freq": 24940000,
+                    "samp_rate": 1024000,
+                    "start_freq": 24950000,
+                    "start_mod": "usb",
+                    "rf_gain": 21.5,
+                    "lfo_offset": 125000000,
+                    "waterfall_levels": {
+                        "min": -65.0,
+                        "max": -20.0
+                    },
+                    "initial_nr_level": -5,
+                    "tuning_step": 100
+                },
+                "hf_10m": {
+                    "name": "HF · 10m · USB",
+                    "center_freq": 28850000,
+                    "samp_rate": 2400000,
+                    "start_freq": 28450000,
+                    "start_mod": "usb",
+                    "rf_gain": 21.5,
+                    "lfo_offset": 125000000,
+                    "waterfall_levels": {
+                        "min": -65.0,
+                        "max": -20.0
+                    },
+                    "initial_nr_level": -5,
+                    "tuning_step": 100
+                },
+                "hf_49m": {
+                    "name": "HF · Radio 49m · AM",
+                    "center_freq": 6100000,
+                    "samp_rate": 1024000,
+                    "start_freq": 6070000,
+                    "start_mod": "am",
+                    "rf_gain": 21.5,
+                    "lfo_offset": 125000000,
+                    "waterfall_levels": {
+                        "min": -65.0,
+                        "max": -20.0
+                    },
+                    "initial_nr_level": -5,
+                    "tuning_step": 1000
+                },
+                "hf_31m": {
+                    "name": "HF · Radio 31m · AM",
+                    "center_freq": 9600000,
+                    "samp_rate": 1024000,
+                    "start_freq": 9650000,
+                    "start_mod": "am",
+                    "rf_gain": 21.5,
+                    "lfo_offset": 125000000,
+                    "waterfall_levels": {
+                        "min": -65.0,
+                        "max": -20.0
+                    },
+                    "initial_nr_level": -5,
+                    "tuning_step": 1000
                 },
                 "70cm": {
                     "name": "70cm Repeaters",
@@ -124,69 +289,10 @@
                     "lfo_offset": 0,
                     "initial_nr_level": null,
                     "tuning_step": 1000
-                },
-                "hf_80m": {
-                    "name": "80m HF — requiere Ham It Up ON",
-                    "center_freq": 3700000,
-                    "samp_rate": 2000000,
-                    "start_freq": 3700000,
-                    "start_mod": "lsb",
-                    "rf_gain": 29,
-                    "lfo_offset": 125000000,
-                    "waterfall_levels": {
-                        "min": -65.0,
-                        "max": -20.0
-                    },
-                    "initial_nr_level": -5,
-                    "tuning_step": 100
-                },
-                "hf_20m": {
-                    "name": "20m HF — requiere Ham It Up ON",
-                    "center_freq": 14200000,
-                    "samp_rate": 2000000,
-                    "start_freq": 14200000,
-                    "start_mod": "usb",
-                    "rf_gain": 29,
-                    "lfo_offset": 125000000,
-                    "waterfall_levels": {
-                        "min": -65.0,
-                        "max": -20.0
-                    },
-                    "initial_nr_level": -5,
-                    "tuning_step": 100
-                },
-                "hf_49m": {
-                    "name": "Onda corta 49m HF — requiere Ham It Up ON",
-                    "center_freq": 6100000,
-                    "samp_rate": 2000000,
-                    "start_freq": 6070000,
-                    "start_mod": "am",
-                    "rf_gain": 29,
-                    "lfo_offset": 125000000,
-                    "waterfall_levels": {
-                        "min": -65.0,
-                        "max": -20.0
-                    },
-                    "initial_nr_level": -5,
-                    "tuning_step": 1000
-                },
-                "hf_31m": {
-                    "name": "Onda corta 31m HF — requiere Ham It Up ON",
-                    "center_freq": 9600000,
-                    "samp_rate": 2000000,
-                    "start_freq": 9650000,
-                    "start_mod": "am",
-                    "rf_gain": 29,
-                    "lfo_offset": 125000000,
-                    "waterfall_levels": {
-                        "min": -65.0,
-                        "max": -20.0
-                    },
-                    "initial_nr_level": -5,
-                    "tuning_step": 1000
                 }
             },
-            "device": "41571653"
+            "device": "41571653",
+            "lfo_offset": 125000000
         }
     },
     "ssb_agc_profile": "Slow"

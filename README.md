@@ -34,7 +34,11 @@ Configuración de partida, ajustable por oído y según antena:
 | FFT | 8192; resolución 125 Hz con ese muestreo |
 | Escala de colores HF | −65 a −20 dB; no cambia sensibilidad ni audio |
 
-Se conservan los perfiles de 80m, 20m, radiodifusión y recepción directa.
+Los perfiles HF están juntos al principio: 40m como favorito inicial; después
+160m, 80m, 60m, 30m, 20m, 17m, 15m, 12m y 10m, seguidos de radiodifusión
+de 49m y 31m. Los perfiles de recepción directa quedan al final.
+30m arranca en CW; 60m y las bandas superiores de voz, en USB.
+160m se incluye con este grupo aunque técnicamente corresponde a MF.
 Para VHF/UHF, seleccionar un perfil de recepción directa y poner Ham It Up en
 **passthrough**. El interruptor físico no se controla desde la web. Los usuarios
 comparten la banda del único SDR, pero cada cliente puede sintonizar y ajustar
@@ -134,3 +138,38 @@ Si se arrastran accidentalmente los bordes amarillos del filtro, pulsar
 filtros SSB guardados en ese navegador. No modifica ganancia, volumen ni NR.
 Al cargar esta actualización se aplica una sola restauración por navegador;
 los ajustes posteriores se conservan hasta pulsar el botón.
+
+## Ganancia y perfiles HF revisados el 23 de diciembre de 2026
+
+Se conserva la ganancia previamente preferida por el usuario: **40m a 21,5 dB**
+y **80m a 29 dB**. Los demás perfiles HF parten de 21,5 dB.
+Se compararon 21,5 y 29 dB
+sobre las diez bandas de radioaficionados, promediando ocho FFT por caso dentro
+de los límites de cada banda. Subir a 29 dB aumentó principalmente el fondo y no
+mejoró de forma consistente el contraste. Los datos y las limitaciones están en
+[el informe de medidas](reports/hf-gain-2026-12-23.json). No es una calibración
+absoluta de RF/S-meter: faltan un generador de referencia y una señal estable.
+La antena, el ruido y la propagación pueden requerir otro ajuste al escuchar.
+Los perfiles de radiodifusión quedan en 21,5 dB como punto de partida conservador.
+
+La conversión +125 MHz también está como valor de dispositivo para evitar
+transiciones sin conversión al cambiar entre perfiles HF. Cada perfil de recepción
+directa la sobrescribe explícitamente con cero. El perfil de 10m usa 2,4 MS/s
+para cubrir 28–29,7 MHz; los demás HF usan 1,024 MS/s.
+Referencia de bandas: https://www.iaru-r1.org/on-the-air/band-plans/
+
+## Panel DSP
+
+En Receiver, debajo de Controls, está **DSP · Audio**. En móvil comienza
+plegado para dejar accesibles la frecuencia y los perfiles; tocar el título
+para desplegarlo:
+
+- Reducción de ruido con interruptor, umbral y presets Suave, Media y Fuerte.
+- Ancho de voz LSB/USB de 1,8, 2,4, 2,6 o 3,0 kHz.
+- Restauración de los filtros originales y estado del procesamiento.
+
+Utiliza el DSP nativo de OpenWebRX+: no añade algoritmos externos ni modifica
+la ganancia RF, la banda compartida o el audio de otros clientes. Los controles
+se mantienen sincronizados con los controles NR y de filtro originales. El AGC
+SSB sigue configurado como Slow en el servidor. El selector de ancho de voz se
+deshabilita en otros modos, como AM o CW, para no aplicarles un filtro de SSB.
