@@ -20,6 +20,20 @@
   const controls = document.querySelector('#openwebrx-section-controls + .openwebrx-section');
   if (!controls || document.getElementById('yamcha-restore-ssb-filter')) return;
 
+  const contrastRow = document.createElement('div');
+  contrastRow.id = 'yamcha-waterfall-contrast';
+  contrastRow.style.cssText = 'display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px;';
+  contrastRow.innerHTML = `
+    <button id="yamcha-waterfall-auto-now" type="button" title="Ajustar colores a las señales visibles, sin cambiar la ganancia RF" style="min-height:32px;padding:4px 8px;border:1px solid #999;border-radius:4px;background:#333;color:#fff;font:inherit">Auto contraste</button>
+    <label style="display:flex;align-items:center;gap:5px"><input id="yamcha-waterfall-auto-follow" type="checkbox">Continuo</label>`;
+  const followContrast = contrastRow.querySelector('#yamcha-waterfall-auto-follow');
+  contrastRow.querySelector('#yamcha-waterfall-auto-now').addEventListener('click', () => Waterfall.setAutoRange());
+  followContrast.addEventListener('change', () => {
+    Waterfall.toggleContinuousRange(followContrast.checked);
+    if (followContrast.checked) Waterfall.setAutoRange();
+  });
+  controls.appendChild(contrastRow);
+
   const row = document.createElement('div');
   row.className = 'openwebrx-panel-line';
   const button = document.createElement('button');
@@ -109,8 +123,15 @@
     );
   });
   dsp.querySelector('#yamcha-dsp-reset').addEventListener('click', () => { if (ready) restoreSsbFilters(); });
+  let lastWaterfallProfile = null;
   function syncDsp() {
     if (!ready) return;
+    followContrast.checked = !!Waterfall.measure_minmax_continuous;
+    const profile = currentprofile.toString();
+    if (profile !== lastWaterfallProfile) {
+      lastWaterfallProfile = profile;
+      if (Waterfall.measure_minmax_continuous) Waterfall.setAutoRange();
+    }
     const mode = UI.getModulation();
     const demodulator = UI.getDemodulator();
     nrEnabled.checked = UI.nrEnabled;

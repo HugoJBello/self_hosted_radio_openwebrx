@@ -24,9 +24,9 @@
     },
     "waterfall_auto_levels": {
         "min": 3.0,
-        "max": 10.0
+        "max": 6.0
     },
-    "waterfall_auto_min_range": 50,
+    "waterfall_auto_min_range": 30,
     "audio_compression": "none",
     "fft_compression": "adpcm",
     "tuning_precision": 2,
@@ -46,11 +46,12 @@
                     "rf_gain": 21.5,
                     "lfo_offset": 125000000,
                     "waterfall_levels": {
-                        "min": -65.0,
-                        "max": -20.0
+                        "min": -82.0,
+                        "max": -42.0
                     },
                     "initial_nr_level": -5,
-                    "tuning_step": 100
+                    "tuning_step": 100,
+                    "waterfall_auto_level_default_mode": true
                 },
                 "hf_160m": {
                     "name": "HF · 160m · LSB",
@@ -65,7 +66,8 @@
                         "max": -20.0
                     },
                     "initial_nr_level": -5,
-                    "tuning_step": 100
+                    "tuning_step": 100,
+                    "waterfall_auto_level_default_mode": true
                 },
                 "hf_80m": {
                     "name": "HF · 80m · LSB",
@@ -80,7 +82,8 @@
                         "max": -20.0
                     },
                     "initial_nr_level": -5,
-                    "tuning_step": 100
+                    "tuning_step": 100,
+                    "waterfall_auto_level_default_mode": true
                 },
                 "hf_60m": {
                     "name": "HF · 60m · USB",
@@ -95,7 +98,8 @@
                         "max": -20.0
                     },
                     "initial_nr_level": -5,
-                    "tuning_step": 100
+                    "tuning_step": 100,
+                    "waterfall_auto_level_default_mode": true
                 },
                 "hf_30m": {
                     "name": "HF · 30m · CW/digital",
@@ -110,7 +114,8 @@
                         "max": -20.0
                     },
                     "initial_nr_level": null,
-                    "tuning_step": 10
+                    "tuning_step": 10,
+                    "waterfall_auto_level_default_mode": true
                 },
                 "hf_20m": {
                     "name": "HF · 20m · USB",
@@ -125,7 +130,8 @@
                         "max": -20.0
                     },
                     "initial_nr_level": -5,
-                    "tuning_step": 100
+                    "tuning_step": 100,
+                    "waterfall_auto_level_default_mode": true
                 },
                 "hf_17m": {
                     "name": "HF · 17m · USB",
@@ -140,7 +146,8 @@
                         "max": -20.0
                     },
                     "initial_nr_level": -5,
-                    "tuning_step": 100
+                    "tuning_step": 100,
+                    "waterfall_auto_level_default_mode": true
                 },
                 "hf_15m": {
                     "name": "HF · 15m · USB",
@@ -155,7 +162,8 @@
                         "max": -20.0
                     },
                     "initial_nr_level": -5,
-                    "tuning_step": 100
+                    "tuning_step": 100,
+                    "waterfall_auto_level_default_mode": true
                 },
                 "hf_12m": {
                     "name": "HF · 12m · USB",
@@ -170,7 +178,8 @@
                         "max": -20.0
                     },
                     "initial_nr_level": -5,
-                    "tuning_step": 100
+                    "tuning_step": 100,
+                    "waterfall_auto_level_default_mode": true
                 },
                 "hf_10m": {
                     "name": "HF · 10m · USB",
@@ -185,7 +194,8 @@
                         "max": -20.0
                     },
                     "initial_nr_level": -5,
-                    "tuning_step": 100
+                    "tuning_step": 100,
+                    "waterfall_auto_level_default_mode": true
                 },
                 "hf_49m": {
                     "name": "HF · Radio 49m · AM",
@@ -200,7 +210,8 @@
                         "max": -20.0
                     },
                     "initial_nr_level": -5,
-                    "tuning_step": 1000
+                    "tuning_step": 1000,
+                    "waterfall_auto_level_default_mode": true
                 },
                 "hf_31m": {
                     "name": "HF · Radio 31m · AM",
@@ -215,7 +226,8 @@
                         "max": -20.0
                     },
                     "initial_nr_level": -5,
-                    "tuning_step": 1000
+                    "tuning_step": 1000,
+                    "waterfall_auto_level_default_mode": true
                 },
                 "70cm": {
                     "name": "70cm Repeaters",
@@ -226,7 +238,8 @@
                     "start_mod": "nfm",
                     "lfo_offset": 0,
                     "initial_nr_level": null,
-                    "tuning_step": 1000
+                    "tuning_step": 1000,
+                    "waterfall_auto_level_default_mode": true
                 },
                 "2m": {
                     "name": "2m",
@@ -237,7 +250,8 @@
                     "start_mod": "nfm",
                     "lfo_offset": 0,
                     "initial_nr_level": null,
-                    "tuning_step": 1000
+                    "tuning_step": 1000,
+                    "waterfall_auto_level_default_mode": true
                 },
                 "9bd32823-cef3-482d-a414-d2456c8a5b2d": {
                     "name": "am rad",
@@ -247,7 +261,8 @@
                     "start_mod": "wfm",
                     "lfo_offset": 0,
                     "initial_nr_level": null,
-                    "tuning_step": 1000
+                    "tuning_step": 1000,
+                    "waterfall_auto_level_default_mode": true
                 },
                 "e87e4d3d-69b2-4595-94d4-3b3344625b7d": {
                     "name": "air 1",
@@ -257,7 +272,8 @@
                     "start_mod": "am",
                     "lfo_offset": 0,
                     "initial_nr_level": null,
-                    "tuning_step": 1000
+                    "tuning_step": 1000,
+                    "waterfall_auto_level_default_mode": true
                 },
                 "a3c79f04-c38c-468e-b63b-df0d895ccbb9": {
                     "name": "70cm 2",
@@ -267,7 +283,8 @@
                     "start_mod": "nfm",
                     "lfo_offset": 0,
                     "initial_nr_level": null,
-                    "tuning_step": 1000
+                    "tuning_step": 1000,
+                    "waterfall_auto_level_default_mode": true
                 },
                 "7fc5dd35-55fb-4699-8a42-a5d3eba054c2": {
                     "name": "air 2",
@@ -277,7 +294,8 @@
                     "start_mod": "am",
                     "lfo_offset": 0,
                     "initial_nr_level": null,
-                    "tuning_step": 1000
+                    "tuning_step": 1000,
+                    "waterfall_auto_level_default_mode": true
                 },
                 "00b3475c-d012-4ff5-ae92-22a2a5ae7caf": {
                     "name": "Pol",
@@ -288,12 +306,14 @@
                     "start_mod": "nfm",
                     "lfo_offset": 0,
                     "initial_nr_level": null,
-                    "tuning_step": 1000
+                    "tuning_step": 1000,
+                    "waterfall_auto_level_default_mode": true
                 }
             },
             "device": "41571653",
             "lfo_offset": 125000000
         }
     },
-    "ssb_agc_profile": "Slow"
+    "ssb_agc_profile": "Slow",
+    "waterfall_auto_level_default_mode": true
 }

@@ -32,7 +32,8 @@ Configuración de partida, ajustable por oído y según antena:
 | Audio | PCM sin compresión (`none`), más tráfico que ADPCM |
 | Muestreo 40m | 1,024 MS/s; cubre toda la banda de 40m |
 | FFT | 8192; resolución 125 Hz con ese muestreo |
-| Escala de colores HF | −65 a −20 dB; no cambia sensibilidad ni audio |
+| Contraste de todos los perfiles | Autoajuste continuo activado por defecto |
+| Escala inicial de 40m | −82 a −42 dB, hasta la primera medición automática |
 
 Los perfiles HF están juntos al principio: 40m como favorito inicial; después
 160m, 80m, 60m, 30m, 20m, 17m, 15m, 12m y 10m, seguidos de radiodifusión
@@ -173,3 +174,18 @@ la ganancia RF, la banda compartida o el audio de otros clientes. Los controles
 se mantienen sincronizados con los controles NR y de filtro originales. El AGC
 SSB sigue configurado como Slow en el servidor. El selector de ancho de voz se
 deshabilita en otros modos, como AM o CW, para no aplicarles un filtro de SSB.
+
+## Contraste automático del waterfall
+
+Todos los perfiles inician con el autoajuste continuo nativo de OpenWebRX+, que adapta los colores
+al espectro visible. La ganancia RF se mantiene en **21,5 dB**; 80m conserva **29 dB**.
+El ajuste automático usa margen inferior de 3 dB, superior de 6 dB y rango mínimo
+de 30 dB. Estos márgenes también se usan al pulsar Auto en los otros perfiles.
+Está activado globalmente y de forma explícita en cada perfil, tanto HF como
+recepción directa.
+
+En **Receiver → Controls**, **Auto contraste** ajusta los colores una vez y la
+casilla **Continuo** permite seguir los cambios del ruido. Desmarcarla libera los
+deslizadores de colores para ajuste manual. También permanece disponible el botón
+original de autoajuste; sus cambios se reflejan en la casilla. Este control solo
+modifica la imagen en ese navegador: no cambia volumen, filtros, NR ni ganancia.
