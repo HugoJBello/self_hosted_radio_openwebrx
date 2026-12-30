@@ -63,11 +63,10 @@ El servicio y el contenedor se llaman `openwebrx`, pero ejecutan la imagen
 No se necesita el puerto 8074 ni otro repositorio para ponerlo en marcha.
 
 El healthcheck comprueba HTTP, un USB `0bda:2838` y una fuente disponible. No
-certifica recepción de una emisora. Un contenedor unhealthy no se reinicia solo;
-revisar logs y usar `./scripts/radio.sh restart` para recuperar un proceso fallido.
-El volumen USB y la regla de cgroup permiten ver nuevos números de dispositivo
-cuando se reconecta el Nooelec. La imagen se reinicia con Docker salvo parada
-manual (`unless-stopped`).
+certifica recepción de una emisora. Además, el vigilante USB recupera el servicio
+cuando reaparece el Nooelec o la fuente queda fallida; ver el apartado de
+reconexión automática. Docker sigue usando `unless-stopped` para reiniciar el
+contenedor si termina, respetando las paradas manuales.
 
 ## Datos y credenciales
 
@@ -189,3 +188,56 @@ casilla **Continuo** permite seguir los cambios del ruido. Desmarcarla libera lo
 deslizadores de colores para ajuste manual. También permanece disponible el botón
 original de autoajuste; sus cambios se reflejan en la casilla. Este control solo
 modifica la imagen en ese navegador: no cambia volumen, filtros, NR ni ganancia.
+
+## Reconexión automática del SDR USB
+
+Se puede desconectar el Nooelec y conectarlo a otro puerto o hub del mismo host:
+
+- Se identifica por el número de serie **41571653**, no por el bus, puerto o índice.
+  Debe coincidir en `USB_RECOVERY_SERIAL` de Compose y en `device` de los ajustes.
+- `/dev/bus/usb` está montado como volumen vivo y la regla `c 189:* rwm` permite
+  los nuevos nodos USB que aparecen al reconectarlo.
+- El vigilante `usb-recovery`, supervisado por s6 dentro del contenedor, comprueba
+  cada 5 segundos la presencia del USB y la disponibilidad de la fuente.
+- Espera 10 segundos de enumeración estable y reinicia el servicio OpenWebRX+
+  cuando cambia la dirección/puerto o se ha observado una desconexión.
+- Si el USB está presente pero la fuente/HTTP falla tres veces seguidas, también
+  recupera el servicio. Da 45 segundos de margen al arranque.
+- Si el USB está ausente, espera sin reiniciar continuamente. Los reintentos por
+  fallos persistentes se espacian entre 60 segundos y 5 minutos.
+- Respeta la parada del contenedor y los receptores deshabilitados en Settings.
+
+La recuperación normal tarda aproximadamente 15–30 segundos desde que el USB
+está estable; puede tardar más durante el margen inicial o la pausa entre
+reintentos. Los navegadores se reconectan mediante el mecanismo de OpenWebRX+.
+Los perfiles, ganancias, DSP y usuarios guardados se conservan. Una imagen SSTV
+solo presente en una pestaña sigue siendo un dato local del navegador: no
+recargarla si se está intentando recuperar una imagen borrada del panel.
+
+El reinicio detiene la supervisión del receptor, termina sus grupos de procesos
+(HTTP y conectores USB), espera hasta 10 segundos y finaliza los que hayan
+quedado bloqueados antes de arrancar otra vez. Así evita un proceso huérfano
+reteniendo el puerto 8073 o el USB. No afecta a los demás contenedores, no necesita
+el socket Docker ni instala servicios en el host.
+
+Diagnóstico:
+
+```bash
+docker exec openwebrx python3 /usr/local/lib/openwebrx-usb-recovery.py --probe
+docker logs --since 10m openwebrx 2>&1 | rg usb-recovery
+python3 -m unittest discover -s checks -p 'test_usb_recovery.py' -v
+```
+
+La prueba de integración provoca una caída del conector de este SDR y verifica
+que vuelve a estar disponible sin reiniciar Docker ni cambiar los ajustes.
+Interrumpe temporalmente la radio y requiere una opción explícita:
+
+```bash
+.venv/bin/python checks/recovery_live.py --interrupt-receiver
+```
+
+Los cambios de bus, dirección y puerto se prueban con identidades USB simuladas;
+no se desconecta físicamente el hardware durante las pruebas automáticas.
+Un cable/puerto defectuoso o una alimentación insuficiente pueden seguir
+provocando desconexiones: el vigilante recupera el software cuando el USB vuelve
+a estar disponible, pero no repara esos fallos físicos.
