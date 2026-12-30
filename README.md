@@ -62,8 +62,9 @@ El servicio y el contenedor se llaman `openwebrx`, pero ejecutan la imagen
 **OpenWebRX+**, fijada por digest. Solo se publica `127.0.0.1:8073` para nginx.
 No se necesita el puerto 8074 ni otro repositorio para ponerlo en marcha.
 
-El healthcheck comprueba HTTP, un USB `0bda:2838` y una fuente disponible. No
-certifica recepción de una emisora. Además, el vigilante USB recupera el servicio
+El healthcheck comprueba HTTP y los receptores habilitados con perfiles en
+Settings, usando sus nombres y los selectores USB disponibles. No certifica
+recepción de una emisora. Además, el vigilante USB recupera el servicio
 cuando reaparece el Nooelec o la fuente queda fallida; ver el apartado de
 reconexión automática. Docker sigue usando `unless-stopped` para reiniciar el
 contenedor si termina, respetando las paradas manuales.
@@ -189,38 +190,82 @@ deslizadores de colores para ajuste manual. También permanece disponible el bot
 original de autoajuste; sus cambios se reflejan en la casilla. Este control solo
 modifica la imagen en ese navegador: no cambia volumen, filtros, NR ni ganancia.
 
-## Reconexión automática del SDR USB
+## Reconexión automática: RTL-SDR y otras marcas
 
-Se puede desconectar el Nooelec y conectarlo a otro puerto o hub del mismo host:
+El vigilante no fija fabricante, VID/PID, número de serie ni cantidad de SDR.
+Lee los receptores **habilitados y con perfiles** de `var/settings.json` y adapta
+la supervisión y el healthcheck a ellos. Permite uno o varios SDR configurados,
+incluidos otros RTL-SDR y modelos Airspy, SDRplay, HackRF u otros controladores
+que soporte esta imagen de OpenWebRX+. No instala un controlador ausente ni
+configura automáticamente un modelo nuevo: añadirlo primero desde Settings.
 
-- Se identifica por el número de serie **41571653**, no por el bus, puerto o índice.
-  Debe coincidir en `USB_RECOVERY_SERIAL` de Compose y en `device` de los ajustes.
-- `/dev/bus/usb` está montado como volumen vivo y la regla `c 189:* rwm` permite
-  los nuevos nodos USB que aparecen al reconectarlo.
-- El vigilante `usb-recovery`, supervisado por s6 dentro del contenedor, comprueba
-  cada 5 segundos la presencia del USB y la disponibilidad de la fuente.
-- Espera 10 segundos de enumeración estable y reinicia el servicio OpenWebRX+
-  cuando cambia la dirección/puerto o se ha observado una desconexión.
-- Si el USB está presente pero la fuente/HTTP falla tres veces seguidas, también
-  recupera el servicio. Da 45 segundos de margen al arranque.
-- Si el USB está ausente, espera sin reiniciar continuamente. Los reintentos por
-  fallos persistentes se espacian entre 60 segundos y 5 minutos.
-- Respeta la parada del contenedor y los receptores deshabilitados en Settings.
+La selección del receptor la sigue haciendo OpenWebRX. No se reemplaza el SDR
+actual por otro USB ni se toman dispositivos de otros proyectos. En un modelo
+nuevo hay que usar perfiles, frecuencias, ganancias y conversión apropiados: el
+`+125 MHz` del Ham It Up de este montaje no corresponde a un receptor HF nativo.
+
+### Identificación USB
+
+`config/usb-recovery.json` contiene selectores opcionales por **ID de fuente**:
+
+```json
+{
+  "sources": {
+    "rtlsdr": { "serial_from": "device" }
+  }
+}
+```
+
+Esta entrada obtiene la serie de `device` en Settings; no contiene una serie fija.
+Si cambias ese identificador por otra serie, el vigilante utiliza la nueva.
+Un índice como `0` no se considera un número de serie estable.
+
+Sin entrada explícita, se intenta asociar automáticamente `serial`, `serial_number`
+o `device` al descriptor USB, sin restricción de fabricante. Si la serie del
+controlador no coincide con la serie USB —o el controlador no la publica— se usa
+la disponibilidad de la fuente como alternativa, con reintentos limitados.
+Esto también permite supervisar receptores de red sin depender de un USB local.
+
+Cada entrada puede usar `serial`, `vendor` y/o `product` en lugar de `serial_from`.
+`vendor` y `product` deben ser los cuatro dígitos hexadecimales que devuelve
+`lsusb`; sirven para modelos que no tienen serie USB. Preferir la serie si hay
+varios equipos iguales. Una entrada con `health_only: true` fuerza la supervisión
+por estado de la fuente. Las entradas de fuentes deshabilitadas se ignoran.
+
+Algunos controladores utilizan un servicio auxiliar. La opción por fuente
+`restart_services`, por ejemplo `["sdrplay"]`, permite reiniciar también ese
+servicio supervisado dentro de este contenedor si se necesita. Solo se reinician
+auxiliares que estaban activos; no se permite reiniciar el propio vigilante ni
+los servicios internos de s6. No hace falta esta opción para el Nooelec actual.
+
+### Recuperación
+
+- El volumen vivo `/dev/bus/usb` y `c 189:* rwm` exponen los nuevos nodos USB.
+- Cada 5 segundos se comprueban las fuentes, los selectores USB y `/status.json`.
+- Un USB identificado que reaparece espera 10 segundos de enumeración estable
+  antes de recuperar el servicio. Si está ausente, espera sin reinicios continuos.
+- Una fuente sin selector USB fiable se recupera por su estado: tres fallos
+  consecutivos, un margen inicial de 45 segundos y reintentos entre 60 segundos
+  y 5 minutos. No puede distinguir por sí sola una avería de una ausencia física.
+- Un receptor USB identificado desconectado no provoca reinicios continuos de los
+  otros. Si reaparece o falla una fuente presente, se recupera el servicio común;
+  ese reinicio puede interrumpir brevemente a los demás usuarios del contenedor.
+- Un único reinicio cubre varias reconexiones simultáneas. Se respetan la parada
+  manual del contenedor y las fuentes deshabilitadas en Settings.
 
 La recuperación normal tarda aproximadamente 15–30 segundos desde que el USB
 está estable; puede tardar más durante el margen inicial o la pausa entre
-reintentos. Los navegadores se reconectan mediante el mecanismo de OpenWebRX+.
-Los perfiles, ganancias, DSP y usuarios guardados se conservan. Una imagen SSTV
-solo presente en una pestaña sigue siendo un dato local del navegador: no
-recargarla si se está intentando recuperar una imagen borrada del panel.
+reintentos. Los navegadores se reconectan mediante OpenWebRX+. Se conservan
+perfiles, ganancias, DSP y usuarios guardados.
 
 El reinicio detiene la supervisión del receptor, termina sus grupos de procesos
-(HTTP y conectores USB), espera hasta 10 segundos y finaliza los que hayan
-quedado bloqueados antes de arrancar otra vez. Así evita un proceso huérfano
-reteniendo el puerto 8073 o el USB. No afecta a los demás contenedores, no necesita
-el socket Docker ni instala servicios en el host.
+(HTTP y conectores), espera hasta 10 segundos y finaliza los bloqueados antes de
+arrancar otra vez. Evita procesos huérfanos reteniendo puertos o USB. No afecta a
+otros contenedores, no necesita el socket Docker ni instala servicios en el host.
+Una imagen SSTV que solo esté en memoria del navegador requiere conservar su
+pestaña sin recargar si se está intentando recuperar tras pulsar Clear.
 
-Diagnóstico:
+### Diagnóstico y pruebas
 
 ```bash
 docker exec openwebrx python3 /usr/local/lib/openwebrx-usb-recovery.py --probe
@@ -228,16 +273,26 @@ docker logs --since 10m openwebrx 2>&1 | rg usb-recovery
 python3 -m unittest discover -s checks -p 'test_usb_recovery.py' -v
 ```
 
-La prueba de integración provoca una caída del conector de este SDR y verifica
-que vuelve a estar disponible sin reiniciar Docker ni cambiar los ajustes.
-Interrumpe temporalmente la radio y requiere una opción explícita:
+El healthcheck ya no depende de `HEALTHCHECK_USB_0BDA_2838`, un conteo fijo de un
+SDR ni `USB_RECOVERY_SERIAL`. Descubre las fuentes desde Settings. Puede marcar
+unhealthy si falta un receptor configurado aunque otro siga recibiendo: deshabilitar
+en Settings el receptor que se quiera retirar de la instalación.
+
+La prueba de integración interrumpe **un** conector identificado de forma estable
+(y puede afectar brevemente a todos los usuarios al recuperarse el servicio):
 
 ```bash
 .venv/bin/python checks/recovery_live.py --interrupt-receiver
+# Para elegir otra fuente configurada:
+.venv/bin/python checks/recovery_live.py --interrupt-receiver --source-id ID_DE_FUENTE
 ```
 
-Los cambios de bus, dirección y puerto se prueban con identidades USB simuladas;
-no se desconecta físicamente el hardware durante las pruebas automáticas.
+Esta prueba exige un identificador estable y un proceso conector inequívoco para
+no detener otro equipo. El vigilante no tiene esa restricción. La recuperación
+real se ha probado con el Nooelec disponible; otros controladores, identificadores
+VID/PID, dispositivos sin serie y escenarios de varios SDR se prueban mediante
+simulación. No se afirma una validación física de hardware que no está conectado.
+
 Un cable/puerto defectuoso o una alimentación insuficiente pueden seguir
-provocando desconexiones: el vigilante recupera el software cuando el USB vuelve
-a estar disponible, pero no repara esos fallos físicos.
+provocando desconexiones: el vigilante recupera el software cuando el receptor
+vuelve a estar disponible, pero no repara esos fallos físicos.

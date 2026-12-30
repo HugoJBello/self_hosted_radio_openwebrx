@@ -1,0 +1,7 @@
+{
+  "sources": {
+    "rtlsdr": {
+      "serial_from": "device"
+    }
+  }
+}

@@ -7,9 +7,7 @@ services:
       - "127.0.0.1:8073:8073"
     environment:
       TZ: Europe/Madrid
-      HEALTHCHECK_SDR_DEVICES: "1"
-      HEALTHCHECK_USB_0BDA_2838: "1"
-      USB_RECOVERY_SERIAL: "41571653"
+      USB_RECOVERY_CONFIG: /etc/openwebrx-usb-recovery.json
     device_cgroup_rules:
       - "c 189:* rwm"
     volumes:
@@ -18,11 +16,12 @@ services:
       - ./var:/var/lib/openwebrx
       - ./plugins:/usr/lib/python3/dist-packages/htdocs/plugins
       - ./scripts/usb_recovery.py:/usr/local/lib/openwebrx-usb-recovery.py:ro
+      - ./config/usb-recovery.json:/etc/openwebrx-usb-recovery.json:ro
       - ./docker/services.d/usb-recovery:/etc/services.d/usb-recovery:ro
     tmpfs:
       - /tmp:mode=1777,size=256m
     healthcheck:
-      test: ["CMD-SHELL", "/healthcheck.sh || exit 1"]
+      test: ["CMD", "python3", "/usr/local/lib/openwebrx-usb-recovery.py", "--healthcheck"]
       interval: 30s
       timeout: 15s
       retries: 3
